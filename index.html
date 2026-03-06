@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forgive Me</title>
+<style>
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+    background:#ffeef2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+#emoji{
+    font-size:60px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#press{
+    background:#ff4d6d;
+    color:white;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+    transition: all 0.5s ease;
+}
+
+#no{
+    background:#555;
+    color:white;
+}
+
+#question{
+    display:none;
+}
+
+#final{
+    display:none;
+    font-size:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="emoji">😘</div>
+
+<button id="press" onclick="showQuestion()">Press Me</button>
+
+<div id="question">
+<h2>Forgive me?</h2>
+
+<button id="yes" onclick="showFinal()">Yes</button>
+<button id="no" onclick="growYes()">No</button>
+</div>
+
+<div id="final">
+❤️
+</div>
+
+<script>
+
+let yesSize = 18;
+
+function showQuestion(){
+    document.getElementById("press").style.display="none";
+    document.getElementById("question").style.display="block";
+}
+
+function growYes(){
+    yesSize += 20;
+
+    let yes = document.getElementById("yes");
+    yes.style.fontSize = yesSize + "px";
+    yes.style.padding = (yesSize/2) + "px";
+
+    if(yesSize > 200){
+        yes.style.position = "fixed";
+        yes.style.top = "0";
+        yes.style.left = "0";
+        yes.style.width = "100%";
+        yes.style.height = "100%";
+        yes.style.fontSize = "60px";
+        yes.innerHTML = "YES ❤️";
+        document.getElementById("no").style.display = "none";
+    }
+}
+
+function showFinal(){
+    document.getElementById("question").style.display="none";
+    document.getElementById("final").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
